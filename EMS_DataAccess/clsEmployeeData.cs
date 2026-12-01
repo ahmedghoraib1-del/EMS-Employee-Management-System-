@@ -1,14 +1,15 @@
-﻿using EMS_DataAccess_Layer;
+﻿using EMS_DataAccess;
 using Microsoft.Data.SqlClient;
 using System.Data;
-using System.Net;
-using System.Reflection;
+
+
+
 namespace EMS_DataAccess
 {
     public class clsEmployeeData
     {
 
-        public int AddNewEmployee(string firstName, string lastName, string email,
+        public static int AddNewEmployee(string firstName, string lastName, string email,
     string address, decimal salary, byte gender, DateTime dateOfBirth,
     DateTime startDate, string phone, int departmentID)
         {
@@ -27,12 +28,12 @@ namespace EMS_DataAccess
                 command.Parameters.AddWithValue("@FirstName", firstName);
                 command.Parameters.AddWithValue("@LastName", lastName);
                 command.Parameters.AddWithValue("@Email", email);
-                command.Parameters.AddWithValue("@Address", (object)address ?? DBNull.Value);
+                command.Parameters.AddWithValue("@Address", address);
                 command.Parameters.AddWithValue("@Salary", salary);
                 command.Parameters.AddWithValue("@Gender", gender);
                 command.Parameters.AddWithValue("@DateOfBirth", dateOfBirth);
                 command.Parameters.AddWithValue("@StartDate", startDate);
-                command.Parameters.AddWithValue("@Phone", (object)phone ?? DBNull.Value);
+                command.Parameters.AddWithValue("@Phone", phone);
                 command.Parameters.AddWithValue("@DepartmentID", departmentID);
 
                 connection.Open();
@@ -42,9 +43,9 @@ namespace EMS_DataAccess
 
 
         public static bool UpdateEmployee(int employeeId, string firstName,
-     string lastName, string email, string address,
-     decimal salary, byte gender, DateTime dateOfBirth,
-     DateTime startDate, string phone, int departmentId)
+    string lastName, string email, string address,
+    decimal salary, byte gender, DateTime dateOfBirth,
+    DateTime startDate, string phone, int departmentId)
         {
             const string query = @"
         UPDATE Employees
@@ -69,12 +70,12 @@ namespace EMS_DataAccess
                 command.Parameters.AddWithValue("@FirstName", firstName);
                 command.Parameters.AddWithValue("@LastName", lastName);
                 command.Parameters.AddWithValue("@Email", email);
-                command.Parameters.AddWithValue("@Address", (object)address ?? DBNull.Value);
+                command.Parameters.AddWithValue("@Address", address);
                 command.Parameters.AddWithValue("@Salary", salary);
                 command.Parameters.AddWithValue("@Gender", gender);
                 command.Parameters.AddWithValue("@DateOfBirth", dateOfBirth);
                 command.Parameters.AddWithValue("@StartDate", startDate);
-                command.Parameters.AddWithValue("@Phone", (object)phone ?? DBNull.Value);
+                command.Parameters.AddWithValue("@Phone", phone );
                 command.Parameters.AddWithValue("@DepartmentId", departmentId);
 
                 connection.Open();
@@ -106,9 +107,9 @@ namespace EMS_DataAccess
         }
 
         public static bool GetEmployeeById(int employeeId, ref string firstName,
-     ref string lastName, ref string email, ref string? address,
+     ref string lastName, ref string email, ref string address,
      ref decimal salary, ref byte gender, ref DateTime dateOfBirth,
-     ref DateTime startDate, ref string? phone, ref int departmentId,
+     ref DateTime startDate, ref string phone, ref int departmentId,
      ref bool isActive)
         {
             const string query = @"
@@ -131,12 +132,12 @@ namespace EMS_DataAccess
                     firstName = (string)reader["FirstName"];
                     lastName = (string)reader["LastName"];
                     email = (string)reader["Email"];
-                    address = reader["Address"] == DBNull.Value ? null : (string)reader["Address"];
+                    address = (string)reader["Address"];
                     salary = (decimal)reader["Salary"];
                     gender = (byte)reader["Gender"];
                     dateOfBirth = (DateTime)reader["DateOfBirth"];
                     startDate = (DateTime)reader["StartDate"];
-                    phone = reader["Phone"] == DBNull.Value ? null : (string)reader["Phone"];
+                    phone =(string)reader["Phone"];
                     departmentId = (int)reader["DepartmentId"];
                     isActive = (bool)reader["IsActive"];
 
@@ -144,6 +145,8 @@ namespace EMS_DataAccess
                 }
             }
         }
+
+
 
         public static DataTable GetAllEmployees(bool includeInactive = false)
         {

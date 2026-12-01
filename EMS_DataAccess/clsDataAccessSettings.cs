@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace EMS_DataAccess_Layer
+namespace EMS_DataAccess
 {
     internal class clsDataAccessSettings
     {
