@@ -6,7 +6,7 @@ using System.Text;
 
 namespace EMS_DataAccess
 {
-    public class clsDepartmetnsDate
+    public class clsDepartmentData
     {
         public static int AddNewDepartment(string departmentName)
         {
