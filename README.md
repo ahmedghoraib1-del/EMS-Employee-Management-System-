@@ -128,7 +128,7 @@ Three tables in the `EMS` database.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/<your-username>/EMS.git
+   git clone https://github.com/<ahmedghoraib1-del>/EMS.git
    cd EMS
    ```
 
