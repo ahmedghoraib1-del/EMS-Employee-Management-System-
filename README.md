@@ -33,7 +33,7 @@ A backend for managing company employees, built with C#, ADO.NET, and SQL Server
 | Database | SQL Server |
 | API (planned) | ASP.NET Core Web API, Swagger (OpenAPI) |
 | Authentication (planned) | JWT Bearer, role-based authorization |
-
+Using SOLID Principles .
 ## Architecture
 
 The solution follows a **3-tier architecture**:
